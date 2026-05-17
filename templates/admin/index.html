@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static "admin/css/dashboard.css" %}">{% endblock %}
+
+{% block coltype %}colMS{% endblock %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+<div id="content-main" class="app-list">
+    <!-- Hemos quitado el "include" automático y ponemos nuestro contenido -->
+    <h2>Panel de Control Personalizado</h2>
+    
+    <div class="module">
+        <table>
+            <caption>
+                <a href="{% url 'admin:app_list' app_label='polls' %}" class="section">
+                    {% translate 'Polls Application' %}
+                </a>
+            </caption>
+            <tr class="model-question">
+                <th scope="row">
+                    <a href="{% url 'admin:polls_question_changelist' %}">Preguntas de Encuestas</a>
+                </th>
+                <td>
+                    <a href="{% url 'admin:polls_question_add' %}" class="addlink">{% translate 'Add' %}</a>
+                </td>
+                <td>
+                    <a href="{% url 'admin:polls_question_changelist' %}" class="changelink">{% translate 'Change' %}</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+    {{ block.super }} 
+    <!-- Al dejar block.super, mantenemos la barra lateral derecha de "Acciones Recientes" -->
+{% endblock %}
